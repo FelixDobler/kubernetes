@@ -11,7 +11,7 @@ metadata:
   namespace: velero
 spec:
   interval: 10m0s
-  url: https://vmware-tanzu.github.io/helm-charts
+  url: https://velero-io.github.io/helm-chart/
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
