@@ -7,7 +7,7 @@ spec:
   interval: 1h
   url: https://github.com/alam00000/bentopdf.git
   ref:
-    tag: v2.8.8
+    tag: v2.8.12
   ignore: |
     # exclude all
     /*
