@@ -21,5 +21,3 @@ spec:
 
   values:
     fullnameOverride: stalwart-stalwart
-    image:
-      tag: v0.16.27

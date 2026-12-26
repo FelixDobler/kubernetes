@@ -1,0 +1,2 @@
+- [ ] Monitoring
+- [ ] Gotify/Ntfy
