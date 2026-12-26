@@ -3,7 +3,7 @@ name: stalwart
 description: Helm chart for the Stalwart mail and collaboration server
 type: application
 version: 0.1.0
-appVersion: "v0.16"
+appVersion: "v1.3.1"
 home: https://stalw.art
 sources:
   - https://github.com/stalwartlabs/stalwart

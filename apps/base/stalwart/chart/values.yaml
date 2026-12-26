@@ -1,15 +1,15 @@
 # Container image.
 image:
   repository: stalwartlabs/stalwart
-  tag: "v0.16"
+  tag: "v1.3.1"
   pullPolicy: IfNotPresent
 
 # Number of pods in the StatefulSet.
-# Single-node deployments keep this at 1.
-# For a clustered deployment, raise this value and set `role` (and
-# `pushShard` where applicable) to a value that makes sense for the
-# whole StatefulSet, or install multiple releases of this chart with
-# different role values.
+# Single-node deployments keep this at 1. Values above 1 require a
+# shared data store, blob store and search store, a Keep or Redis
+# in-memory store and a coordinator; see /docs/cluster/ for the list.
+# Set `role` (and `pushShard` where applicable) for the whole
+# StatefulSet, or install one release of this chart per role.
 replicaCount: 1
 
 # Maps to STALWART_ROLE. Names a ClusterRole defined in the database.
@@ -17,25 +17,26 @@ replicaCount: 1
 # See /docs/cluster/configuration/roles for the role model.
 role: ""
 
-# Maps to STALWART_PUSH_SHARD. Only set on nodes whose role delivers
-# push notifications. Leave empty on single-node installs.
+# Maps to STALWART_PUSH_SHARD, numbered from 1. Only set on nodes
+# whose role delivers push notifications, and only together with
+# `pushShardsTotal` on the Jmap object. Leave empty on single-node
+# installs.
 pushShard: ""
 
-# Recovery / bootstrap administrator credential.
-# Enable this on first install so the operator can sign in without
-# scraping the pod logs for the generated temporary password.
-# Remove it once a permanent administrator account has been
-# provisioned through the setup wizard.
+# Recovery administrator credential.
+# Required on first install: the chart always renders config.json, so
+# the server never enters bootstrap mode and prints no temporary
+# password. Remove it once a permanent administrator account exists.
 recoveryAdmin:
   enabled: false
-  # username: admin
-  # password: "change-me"
+  username: admin
+  password: "change-me"
 
 # Starts the pods in recovery mode. Suspends mail services and
 # exposes only the management listener on the configured port.
 # See /docs/configuration/recovery-mode.
 recoveryMode:
-  enabled: true
+  enabled: false
   port: 8080
   logLevel: info
 
@@ -50,7 +51,7 @@ extraSecretEnv: {}
 # config.json contents. Rendered verbatim into the ConfigMap.
 # Only the DataStore object belongs here; every other setting lives
 # in the database once the server is bootstrapped.
-# See /docs/configuration/overview and /docs/ref/object/data-store.
+# See /docs/configuration/ and /docs/ref/object/data-store.
 config:
   "@type": RocksDb
   path: /var/lib/stalwart
@@ -58,7 +59,9 @@ config:
 # Service definition. Change `type` to LoadBalancer when a cloud
 # load balancer should expose the mail ports directly, or keep it
 # as ClusterIP and front the chart with an Ingress / gateway for
-# the HTTP listeners only.
+# the HTTP listeners only. Ports 587, 143, 110 and 80 have no listener
+# in the default configuration; they are served only if listeners are
+# added for them.
 service:
   type: ClusterIP
   ports:
@@ -99,12 +102,13 @@ persistence:
   size: 20Gi
 
 # Resource requests and limits for the container.
+# See /docs/performance/memory for sizing the memory request.
 resources: {}
 
 # Pod-level security context. Applied to every container in the pod.
 # The defaults are sufficient for the `baseline` Pod Security Standard.
-# See "Restricted Pod Security Standards" below for the override
-# required under the `restricted` profile.
+# See "Restricted Pod Security Standards" on the Kubernetes page for
+# the override required under the `restricted` profile.
 podSecurityContext:
   fsGroup: 2000
   runAsUser: 2000
@@ -112,7 +116,8 @@ podSecurityContext:
 
 # Container-level security context for the stalwart container.
 # Empty by default. Set this to opt into the `restricted` Pod Security
-# Standard; see "Restricted Pod Security Standards" below.
+# Standard; see "Restricted Pod Security Standards" on the
+# Kubernetes page.
 containerSecurityContext: {}
 
 ##########################

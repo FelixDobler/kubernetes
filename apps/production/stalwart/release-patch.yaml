@@ -6,6 +6,9 @@ metadata:
 # yaml-language-server-disable Missing property
 spec:
   # values:
+    # image:
+      # repository: stalwartlabs/stalwart
+      # tag: "v1.3.1"
     # recoveryMode:
     #   enabled: true
-  suspend: true
+  suspend: false
