@@ -5,6 +5,7 @@ metadata:
   name: stalwart
 # yaml-language-server-disable Missing property
 spec:
-  values:
+  # values:
     # recoveryMode:
     #   enabled: true
+  suspend: true
