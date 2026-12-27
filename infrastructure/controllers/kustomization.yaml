@@ -7,3 +7,4 @@ resources:
   - openebs.yaml
   - velero/velero.yaml
   - velero/velero-credentials.yaml
+  - cloudnative-pg/cnpg.yaml
