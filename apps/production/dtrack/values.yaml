@@ -9,9 +9,11 @@ secretManagement:
         name: dtrack-kek
         key: kek
 httpRoute:
-  # enabled: true
+  enabled: true
   hostnames: []
   parentRefs:
     - name: web
       namespace: dtrack
       kind: ListenerSet
+frontend:
+  apiBaseUrl: https://${application_hostname}
