@@ -1,0 +1,28 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: web
+  annotations: 
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  parentRef:
+    name: http-s
+    namespace: kgateway-system
+    kind: Gateway
+  listeners:
+  - protocol: HTTPS
+    port: 443
+    # yaml-language-server-disable String does not match the pattern of
+    hostname: "${application_hostname}"
+    name: https-dtrack
+    tls:
+      mode: Terminate
+      certificateRefs:
+        - name: dtrack-web-tls
+          kind: Secret
+    allowedRoutes:
+      kinds:
+        - kind: HTTPRoute
+      namespaces:
+        from: Same

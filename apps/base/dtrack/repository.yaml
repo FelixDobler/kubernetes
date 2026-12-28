@@ -1,0 +1,13 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: dependency-track
+  namespace: flux-system
+spec:
+  interval: 12h
+  url: oci://ghcr.io/dependencytrack/helm-charts/dependency-track
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    tag: "v2.12.0"

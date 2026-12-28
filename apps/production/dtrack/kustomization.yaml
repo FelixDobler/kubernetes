@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - pg-db-secret.yaml
+  - pg-db.yaml
+  - kek-secret.yaml
+  - ../../base/dtrack
+configMapGenerator:
+  - name: dtrack-helm-values
+    files:
+      - values.yaml

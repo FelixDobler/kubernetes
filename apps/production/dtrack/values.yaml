@@ -1,0 +1,16 @@
+database:
+  existingSecret:
+    name: dtrack-pg-auth
+secretManagement:
+  database:
+    kek:
+      existingSecret:
+        name: dtrack-kek
+        key: kek
+httpRoute:
+  # enabled: true
+  hostnames: []
+  parentRefs:
+    - name: web
+      namespace: dtrack
+      kind: ListenerSet
