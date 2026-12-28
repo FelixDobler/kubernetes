@@ -15,7 +15,6 @@ spec:
     kind: OCIRepository
     name: dependency-track
     namespace: flux-system
-  values:
   valuesFrom:
     - kind: ConfigMap
       name: dtrack-helm-values

@@ -17,7 +17,6 @@ spec:
     provider: sops
     secretRef:
       name: sops-age
-  targetNamespace: dtrack
   prune: true
   wait: true
   postBuild:
