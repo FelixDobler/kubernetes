@@ -3,6 +3,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: ListenerSet
 metadata:
   name: web
+  namespace: dtrack
   annotations: 
     cert-manager.io/cluster-issuer: letsencrypt
 spec:

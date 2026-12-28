@@ -2,6 +2,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: dtrack
+  namespace: dtrack
   annotations:
     kustomize.toolkit.fluxcd.io/prune: Disabled
 spec:
