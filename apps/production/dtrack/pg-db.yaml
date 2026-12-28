@@ -10,7 +10,7 @@ spec:
   storage:
     size: 5Gi
   # TODO add renovate support for cluster versions
-  imageName: ghcr.io/cloudnative-pg/postgresql:19.0
+  imageName: ghcr.io/cloudnative-pg/postgresql:19
   bootstrap:
     initdb:
       database: dtrack
