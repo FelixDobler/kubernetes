@@ -7,6 +7,7 @@ resources:
   - ../../base/dtrack
 configMapGenerator:
   - name: dtrack-helm-values
+    namespace: dtrack
     files:
       - values.yaml
 configurations:
