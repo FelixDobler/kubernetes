@@ -7,7 +7,7 @@ metadata:
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: vmware-tanzu
+  name: velero
   namespace: velero
 spec:
   interval: 10m0s
@@ -26,7 +26,7 @@ spec:
       version: 12.2.6
       sourceRef:
         kind: HelmRepository
-        name: vmware-tanzu
+        name: velero
         namespace: velero
   driftDetection:
     mode: enabled
@@ -39,13 +39,6 @@ spec:
       features: "EnableCSI" # comma separated list of features to enable
 
       defaultSnapshotMoveData: true # enable when snapshot data movement is confirmed to work
-
-      # Workaround for checksum issues with garagehq regarding multipart uploads
-      # extraEnvVars:
-      #   - name: AWS_REQUEST_CHECKSUM_CALCULATION
-      #     value: when_required
-      #   - name: AWS_RESPONSE_CHECKSUM_VALIDATION
-      #     value: when_required
 
       defaultBackupStorageLocation: default
       defaultVolumeSnapshotLocation: zfspv
