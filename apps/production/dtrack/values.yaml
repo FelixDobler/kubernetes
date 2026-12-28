@@ -10,7 +10,8 @@ secretManagement:
         key: kek
 httpRoute:
   enabled: true
-  hostnames: []
+  hostnames:
+    - ${application_hostname}
   parentRefs:
     - name: web
       namespace: dtrack
