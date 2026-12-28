@@ -1,6 +1,7 @@
 database:
   existingSecret:
     name: dtrack-pg-auth
+  jdbcUrl: "jdbc:postgresql://dtrack-rw:5432/dtrack?reWriteBatchedInserts=true"
 secretManagement:
   database:
     kek:
